@@ -71,3 +71,47 @@ helm history first-chart
 
 helm rollback first-chart
 
+helm package mychart
+
+helm install my-release-name ./mychart
+
+helm upgrade --install \
+  --create-namespace \
+  --namespace testkube \
+  -f values.yaml \
+  my-release-name ./mychart
+
+kubectl get pods
+kubectl get services
+kubectl get deployments
+kubectl get ingress
+
+# Render templates without installing
+helm template my-release-name ./mychart --debug
+
+# Validate chart syntax
+helm lint ./mychart
+
+# Dry run installation
+helm install my-release-name ./mychart --dry-run --debug
+
+
+$ helm repo add bitnami https://charts.bitnami.com/bitnami
+
+$ helm search hub bitnami # Searchs the artifact hub
+
+$ helm search repo bitnami
+
+$ helm repo add brigade https://brigadecore.github.io/charts
+
+$ helm repo update              # Make sure we get the latest list of charts
+$ helm install bitnami/mysql --generate-name
+
+$ helm get -h
+
+$ helm rollback
+
+$ helm status package_name
+
+https://helm.sh/docs/intro/CheatSheet
+
